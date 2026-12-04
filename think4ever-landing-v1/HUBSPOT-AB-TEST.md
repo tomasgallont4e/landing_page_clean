@@ -5,7 +5,7 @@ This guide uses the `hubspot-template.html` file from each zip:
 - `think4ever-landing-v1.zip` → Version 1 ("everything on one page")
 - `think4ever-landing-v2.zip` → Version 2 ("menu in the top bar", with a pricing page)
 
-Both pages are in English. Each one is a single file that works on desktop and on phones, with the LiveAgent chat button ("Chat with us - Landing EN") built in.
+Both pages are in English. Each one is a single file that works on desktop and on phones. Both have the LiveAgent chat button ("Chat with us - Landing EN") and the same in-page sign-up window as go.think4ever.com/latam built in.
 
 ## Before you start
 
@@ -74,7 +74,10 @@ From now on, HubSpot shows each version to half of your visitors. A visitor keep
 
 ## Make the results meaningful
 
-- **Count sign-ups, not just visits.** Right now the main buttons send people to `think4ever.com/#start`, and the "Tell us your idea" box doesn't send its text anywhere. To have HubSpot count conversions on each version, swap the idea box for a HubSpot form in both templates, or track clicks on the sign-up buttons. Do it the same way on both versions so the comparison stays fair.
+- **Publish on go.think4ever.com.** The sign-up window only talks to the portal when the page is on think4ever.com or a subdomain, like /latam. HubSpot preview links (and any other domain) run it in preview mode: you can click through every step, but nothing is sent. Test the real sign-up once the page is published.
+- **Count sign-ups in GTM / GA4, split by version.** Sign-ups now happen inside the page, so they don't show up as HubSpot form submissions in HubSpot's Test results. Instead, every event carries `flow_variant`: `landing-v1` or `landing-v2`. Compare `google_clicked` + `signup_submitted` (your `sign_up_start` trigger) and `auth_completed` between the two values. If `flow_variant` isn't already a GTM data layer variable passed to GA4, add it.
+- **The portal can tell them apart too.** When the visit has no `utm_campaign`, sign-ups arrive with `utm_campaign=landing-v1` or `landing-v2`.
+- **Check that GTM loads on the page.** On go.think4ever.com it comes from HubSpot's site header, as on /latam. Open the published page and confirm the `GTM-…` container is there.
 - **Only one chat bubble.** Both pages load LiveAgent. If HubSpot's own chat (chatflows) is switched on for this page's URL, turn it off so visitors don't see two chat buttons.
 - **Don't edit one version mid-test.** If you change something, change it in both, or restart the test.
 
